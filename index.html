@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d1c" />
+  <title>ImmersiLearn — AR/VR HCI Training System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" data-view="home"><span class="brand-mark">I</span><span>Immersi<span class="brand-accent">Learn</span><small>AR / VR HCI TRAINING SYSTEM</small></span></a>
+    <nav class="main-nav">
+      <button class="nav-link active" data-view="home">Explore</button>
+      <button class="nav-link" data-view="dashboard">My learning</button>
+      <button class="nav-link" data-view="activities">VR lab</button>
+      <button class="nav-link" data-view="certificates">Certificates</button>
+    </nav>
+    <div class="top-actions"><span class="streak"><span>✦</span> <b id="streakCount">0</b> day streak</span><button class="profile-btn" id="profileButton">Sign in <span>↗</span></button><button class="menu-toggle" id="menuToggle">☰</button></div>
+  </header>
+
+  <main>
+    <section class="view active" id="homeView">
+      <div class="hero wrap">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse"></span> THE NEXT DIMENSION OF LEARNING</div>
+          <h1>Learn by doing.<br><span class="gradient-text">Experience the impossible.</span></h1>
+          <p class="hero-sub">A hands-on AR/VR learning universe built around Human–Computer Interaction. Explore immersive labs, solve real-world challenges, and earn skill-based certificates.</p>
+          <div class="hero-actions"><button class="btn btn-primary" id="heroStart">Start learning <span>→</span></button><button class="btn btn-ghost" id="heroExplore">Explore the VR lab <span>↗</span></button></div>
+          <div class="hero-proof"><div class="avatar-stack"><i>✦</i><i>◈</i><i>◎</i></div><span><b>Learn at your pace</b><small>Beginner to advanced pathways</small></span><span class="proof-divider"></span><span><b>Assess · Practice · Earn</b><small>Project-ready skills</small></span></div>
+        </div>
+        <div class="hero-visual">
+          <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="core-cube"><div class="cube-face">XR</div><span class="cube-spark">✧</span></div>
+          <div class="float-card card-top"><span class="float-icon purple">◉</span><span><b>Immersive labs</b><small>Learn in 3D spaces</small></span></div>
+          <div class="float-card card-bottom"><span class="float-icon mint">✓</span><span><b>Skill verified</b><small>Earn your certificate</small></span></div>
+          <div class="visual-caption">HUMAN × TECHNOLOGY × EXPERIENCE</div>
+        </div>
+      </div>
+      <div class="stats-strip wrap"><div><strong>03</strong><span>Learning levels</span></div><div><strong>12+</strong><span>Learning modules</span></div><div><strong>30 / 50</strong><span>Assessment questions</span></div><div><strong>∞</strong><span>Ways to explore</span></div></div>
+      <section class="section wrap">
+        <div class="section-heading"><div><div class="eyebrow">YOUR LEARNING PATH</div><h2>Choose your <span class="gradient-text">starting point.</span></h2><p>Every pathway combines concepts, interactive practice, assignments and a final assessment.</p></div><button class="text-link" id="allCourses">View all courses ↗</button></div>
+        <div class="level-grid" id="levelCards"></div>
+      </section>
+      <section class="section wrap">
+        <div class="section-heading"><div><div class="eyebrow">DESIGNED FOR YOUR DEGREE</div><h2>A pathway that fits <span class="gradient-text">your background.</span></h2><p>Choose a stream during registration to see relevant examples and recommended learning.</p></div></div>
+        <div class="degree-grid">
+          <article class="degree-card"><span class="degree-icon">⌘</span><h3>BSc</h3><p>Explore interaction design, spatial computing, prototyping and XR development fundamentals.</p><span class="tag">Technology pathway</span></article>
+          <article class="degree-card"><span class="degree-icon">⌬</span><h3>BTech</h3><p>Focus on system architecture, tracking, sensors, interface engineering and performance.</p><span class="tag">Engineering pathway</span></article>
+          <article class="degree-card"><span class="degree-icon">◫</span><h3>BCom</h3><p>Discover immersive commerce, virtual retail, customer experience and business applications.</p><span class="tag">Business pathway</span></article>
+        </div>
+      </section>
+      <section class="cta-band wrap"><div><div class="eyebrow">YOUR FIRST IMMERSIVE EXPERIENCE</div><h2>Curiosity is your <span class="gradient-text">superpower.</span></h2><p>Register for free and start building practical XR skills.</p></div><button class="btn btn-primary" id="ctaRegister">Create your learner profile →</button></section>
+    </section>
+
+    <section class="view wrap" id="dashboardView">
+      <div class="page-heading"><div><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>Learning <span class="gradient-text">dashboard.</span></h1><p>Track your progress, continue a module and celebrate every milestone.</p></div><button class="btn btn-primary" id="dashExplore">Explore courses →</button></div>
+      <div id="welcomePanel" class="welcome-panel"></div>
+      <div class="dashboard-grid"><div class="panel progress-panel"><div class="panel-title"><div><span class="eyebrow">OVERVIEW</span><h2>Your progress</h2></div><span class="panel-icon">◈</span></div><div class="progress-ring-wrap"><div class="progress-ring" id="progressRing"><div><strong id="progressPercent">0%</strong><small>COMPLETED</small></div></div><div><h3 id="progressLabel">Your journey starts here</h3><p id="progressHint">Complete a lesson to see your progress.</p></div></div><div class="mini-stats"><div><strong id="completedCount">0</strong><small>Modules done</small></div><div><strong id="quizAverage">—</strong><small>Quiz average</small></div><div><strong id="earnedCount">0</strong><small>Certificates</small></div></div></div>
+      <div class="panel continue-panel"><div class="panel-title"><div><span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span><h2>Continue learning</h2></div><span class="panel-icon">↗</span></div><div id="continueList" class="continue-list"></div></div></div>
+      <div class="section-heading compact"><div><div class="eyebrow">YOUR ENROLMENTS</div><h2>My courses</h2></div></div><div class="course-grid" id="enrolledCourses"></div>
+    </section>
+
+    <section class="view wrap" id="activitiesView">
+      <div class="page-heading"><div><div class="eyebrow">IMMERSIVE PRACTICE ZONE</div><h1>Enter the <span class="gradient-text">VR lab.</span></h1><p>Try browser-based interaction simulations inspired by real XR design workflows. No headset required.</p></div><span class="lab-status"><i></i> LAB ONLINE</span></div>
+      <div class="lab-grid">
+        <article class="lab-card lab-feature"><div class="lab-art spatial-art"><span class="spatial-cube">◇</span><span class="spatial-label">SPATIAL INTERFACE</span><span class="art-dot dot1"></span><span class="art-dot dot2"></span></div><div class="lab-content"><div class="card-meta"><span class="tag">INTERACTION DESIGN</span><span>~ 5 MIN</span></div><h2>Spatial UI playground</h2><p>Arrange virtual interface panels in a 3D-inspired space. Think about reach, hierarchy and comfort.</p><button class="btn btn-secondary" data-lab="spatial">Launch experience →</button></div></article>
+        <article class="lab-card"><div class="lab-art usability-art"><div class="target-ring">◎</div><span class="art-label">GAZE + TARGET</span></div><div class="lab-content"><div class="card-meta"><span class="tag">USABILITY</span><span>~ 3 MIN</span></div><h2>Gaze interaction challenge</h2><p>Test target size and selection speed with a simple gaze-style interaction task.</p><button class="btn btn-secondary" data-lab="gaze">Start challenge →</button></div></article>
+        <article class="lab-card"><div class="lab-art safety-art"><div class="safety-cross">✳</div><span class="art-label">COMFORT CHECK</span></div><div class="lab-content"><div class="card-meta"><span class="tag">XR WELLBEING</span><span>~ 4 MIN</span></div><h2>Comfort & safety studio</h2><p>Review immersive design scenarios and choose safer, more accessible design decisions.</p><button class="btn btn-secondary" data-lab="safety">Open studio →</button></div></article>
+      </div>
+      <div class="panel lab-note"><span class="panel-icon">✦</span><div><h3>What makes this an HCI lab?</h3><p>Each activity asks you to observe user needs, test an interaction, interpret feedback and improve the interface—not just memorise terminology.</p></div></div>
+    </section>
+
+    <section class="view wrap" id="certificatesView">
+      <div class="page-heading"><div><div class="eyebrow">YOUR ACHIEVEMENTS</div><h1>Proof of <span class="gradient-text">progress.</span></h1><p>Certificates unlock when you complete the course requirements and pass its final assessment.</p></div></div>
+      <div id="certificateArea" class="certificate-area"></div>
+    </section>
+  </main>
+
+  <footer><div class="footer-brand"><span class="brand-mark">I</span><b>ImmersiLearn</b></div><span>AR / VR HCI Training System · SEE Project</span><span>Learn beyond the screen <b>✦</b></span></footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><div class="modal" id="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div id="modalContent"></div></div></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
